@@ -551,8 +551,8 @@ html[data-theme="light"] .theme-toggle .i-sun  { opacity: 0; transform: rotate(9
   margin-bottom: 1.25rem; text-wrap: balance;
 }
 .contact-sub { color: var(--text-2); max-width: 50ch; margin: 0 auto 2.5rem; font-size: 1.05rem; }
-.contact-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; text-align: left; }
-.contact-card { display: flex; align-items: center; gap: 1rem; padding: 1.15rem 1.25rem; width: 100%; }
+.contact-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; text-align: left; }
+.contact-card { display: flex; align-items: center; gap: 1rem; padding: 1.15rem 1.25rem; width: 100%; min-width: 0; text-align: left; }
 @media (hover: hover) { .contact-card:hover { transform: translateY(-3px); border-color: var(--line-2); } }
 .contact-icon {
   flex-shrink: 0; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px;
@@ -689,7 +689,7 @@ html[data-theme="light"] .theme-toggle .i-sun  { opacity: 0; transform: rotate(9
   .tl-dot { top: .3rem; }
   .tl-card { padding: 1.2rem 1.2rem; }
 
-  .bento, .skills-grid, .awards, .contact-cards { grid-template-columns: 1fr; }
+  .bento, .skills-grid, .awards, .contact-cards { grid-template-columns: minmax(0, 1fr); }
   .bento-item:last-child, .skills-grid .skill-card:last-child { grid-column: auto; }
 
   .feature-points li { padding: .95rem 1rem; }
@@ -697,6 +697,12 @@ html[data-theme="light"] .theme-toggle .i-sun  { opacity: 0; transform: rotate(9
   .edu-card { padding: 1.35rem; }
   .edu-facts div { grid-template-columns: 76px 1fr; }
   .contact-sub { font-size: .98rem; }
+}
+
+@media (max-width: 380px) {
+  .contact-card { padding: 1rem; gap: .75rem; }
+  .contact-icon { display: none; }
+  .hero-actions .btn { padding: 0 1.1rem; }
 }
 
 /* ─── REDUCED MOTION ─────────────────────────────────────── */
