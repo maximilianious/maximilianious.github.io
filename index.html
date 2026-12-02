@@ -70,7 +70,9 @@
     <section class="hero" id="top">
       <canvas class="hero-canvas" aria-hidden="true"></canvas>
       <div class="hero-grid" aria-hidden="true"></div>
+      <div class="hero-grid hero-grid--spot" aria-hidden="true"></div>
       <div class="hero-glow" aria-hidden="true"></div>
+      <div class="hero-glow hero-glow--2" aria-hidden="true"></div>
 
       <div class="container hero-inner">
         <a href="#startup" class="status-chip hero-fade" style="--d:0ms">
@@ -104,7 +106,7 @@
 
         <dl class="stats hero-fade" style="--d:1020ms">
           <div class="stat">
-            <dt>Unique visits contributed to at Devent</dt>
+            <dt>Unique visits across Devent projects I work on</dt>
             <dd><span data-count="150" data-suffix="M+">150M+</span></dd>
           </div>
           <div class="stat">
@@ -123,12 +125,15 @@
       </div>
 
       <a href="#startup" class="scroll-cue" aria-label="Scroll to current focus">
-        <span class="scroll-cue-line"></span>
+        <span class="scroll-cue-mouse"><span class="scroll-cue-line"></span></span>
+        <span class="scroll-cue-text">Scroll</span>
       </a>
     </section>
 
     <!-- ─── CURRENT FOCUS: STARTUP ───────────────────────── -->
-    <section class="section feature" id="startup">
+    <section class="section feature has-ambient" id="startup">
+      <div class="ambient" aria-hidden="true"><span></span><span></span></div>
+      <div class="dot-field" aria-hidden="true"></div>
       <div class="container feature-grid">
         <div class="feature-copy">
           <p class="eyebrow reveal"><span>01</span> Current focus</p>
@@ -213,7 +218,8 @@
     </section>
 
     <!-- ─── EXPERIENCE ───────────────────────────────────── -->
-    <section class="section section--alt" id="experience">
+    <section class="section section--alt has-ambient" id="experience">
+      <div class="ambient" aria-hidden="true"><span></span><span></span></div>
       <div class="container">
         <div class="section-head">
           <div>
@@ -260,7 +266,7 @@
                 <span class="tl-org">Devent, Inc.</span>
               </header>
               <ul class="tl-points">
-                <li>Contributed to <strong>150M+ unique visits</strong>.</li>
+                <li>Contribute to projects with <strong>150M+ unique visits</strong> combined.</li>
                 <li>Work spans LiveOps, data analysis and marketing.</li>
               </ul>
               <ul class="tags"><li>Full stack</li><li>LiveOps</li><li>Data analysis</li></ul>
@@ -428,7 +434,8 @@
     </section>
 
     <!-- ─── SKILLS & RECOGNITION ─────────────────────────── -->
-    <section class="section section--alt" id="skills">
+    <section class="section section--alt has-ambient" id="skills">
+      <div class="ambient" aria-hidden="true"><span></span><span></span></div>
       <div class="container">
         <div class="section-head">
           <div>
@@ -498,6 +505,7 @@
     <!-- ─── CONTACT ──────────────────────────────────────── -->
     <section class="section contact" id="contact">
       <div class="contact-glow" aria-hidden="true"></div>
+      <div class="ambient" aria-hidden="true"><span></span><span></span></div>
       <div class="container contact-inner">
         <p class="eyebrow reveal"><span>06</span> Contact</p>
         <h2 class="contact-title reveal">Let's build something <em>better.</em></h2>

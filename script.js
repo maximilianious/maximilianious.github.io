@@ -52,7 +52,7 @@
 
   // ─── ROTATING WORD ─────────────────────────────────────────
   const rot = $('.rotator');
-  if (rot && !reduceMotion) {
+  if (rot) {
     const words = rot.dataset.words.split('|');
     const span = rot.firstElementChild;
     let k = 0;
@@ -94,7 +94,6 @@
       const el = e.target;
       const target = parseFloat(el.dataset.count);
       const suffix = el.dataset.suffix || '';
-      if (reduceMotion) { el.textContent = target + suffix; return; }
       const dur = 1600, delay = 1100;
       el.textContent = '0' + suffix;
       setTimeout(() => {
@@ -120,11 +119,24 @@
 
   const timeline = $('.timeline');
   const tlItems = $$('.tl-item');
+  const heroInner = $('.hero-inner');
+  const heroCanvas = $('.hero-canvas');
+  const scrollCue = $('.scroll-cue');
 
   const onScroll = () => {
     const y = scrollY;
     const max = document.documentElement.scrollHeight - innerHeight;
     progress.style.setProperty('--p', max > 0 ? (y / max).toFixed(4) : 0);
+
+    // hero: fade the scroll cue, gentle parallax on content and network
+    if (scrollCue) scrollCue.style.opacity = clamp(1 - y / 160, 0, 1);
+    if (!reduceMotion && y < innerHeight * 1.2) {
+      if (heroInner) {
+        heroInner.style.transform = `translate3d(0, ${(y * 0.22).toFixed(1)}px, 0)`;
+        heroInner.style.opacity = clamp(1 - y / (innerHeight * 0.95), 0, 1).toFixed(3);
+      }
+      if (heroCanvas) heroCanvas.style.transform = `translate3d(0, ${(y * 0.12).toFixed(1)}px, 0)`;
+    }
 
     nav.classList.toggle('is-scrolled', y > 12);
     const menuOpen = nav.classList.contains('menu-open');
@@ -289,13 +301,16 @@
   if (year) year.textContent = new Date().getFullYear();
 
   // ─── HERO NETWORK CANVAS ───────────────────────────────────
+  // Drifting nodes linked by proximity, with signal pulses that hop along
+  // the links, gently twinkling nodes, and a cursor that pulls in links.
   const canvas = $('.hero-canvas');
   if (canvas && canvas.getContext) {
     const ctx = canvas.getContext('2d');
     const hero = $('.hero');
-    let w = 0, h = 0, nodes = [], raf = 0, running = false;
+    let w = 0, h = 0, nodes = [], pulses = [], raf = 0, running = false, lastSpawn = 0;
     const mouse = { x: -9999, y: -9999 };
-    const LINK = 130, MOUSE = 190;
+    const LINK = 140, MOUSE = 200, MAX_PULSES = 16;
+    const speed = 1;
 
     const build = () => {
       const r = canvas.getBoundingClientRect();
@@ -304,32 +319,48 @@
       canvas.width = Math.round(w * dpr);
       canvas.height = Math.round(h * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const n = Math.round(clamp((w * h) / 15000, 24, 95));
+      const n = Math.round(clamp((w * h) / 14000, 26, 100));
       nodes = Array.from({ length: n }, () => ({
         x: Math.random() * w,
         y: Math.random() * h,
-        vx: (Math.random() - 0.5) * 0.28,
-        vy: (Math.random() - 0.5) * 0.28,
-        r: Math.random() * 1.3 + 0.7,
+        vx: (Math.random() - 0.5) * 0.42,
+        vy: (Math.random() - 0.5) * 0.42,
+        r: Math.random() * 1.3 + 0.8,
+        ph: Math.random() * Math.PI * 2,
+        tw: 0.6 + Math.random() * 1.4,
+        glow: 0,
       }));
+      pulses = [];
     };
 
-    const draw = () => {
+    const neighbors = a => nodes.filter(b => b !== a && (a.x - b.x) ** 2 + (a.y - b.y) ** 2 < LINK * LINK);
+
+    const spawnPulse = (from, prev) => {
+      const options = neighbors(from).filter(b => b !== prev);
+      if (!options.length) return;
+      const to = options[(Math.random() * options.length) | 0];
+      pulses.push({ a: from, b: to, t: 0, v: 0.012 + Math.random() * 0.014, hops: 0 });
+    };
+
+    const draw = now => {
       ctx.clearRect(0, 0, w, h);
       const c = netColor;
+      const time = now / 1000;
+
       for (const p of nodes) {
-        if (!reduceMotion) {
-          p.x += p.vx; p.y += p.vy;
-          if (p.x < 0 || p.x > w) p.vx *= -1;
-          if (p.y < 0 || p.y > h) p.vy *= -1;
-          const dx = p.x - mouse.x, dy = p.y - mouse.y;
-          const d2 = dx * dx + dy * dy;
-          if (d2 < MOUSE * MOUSE && d2 > 1) {
-            const d = Math.sqrt(d2), f = (1 - d / MOUSE) * 0.6;
-            p.x += (dx / d) * f; p.y += (dy / d) * f;
-          }
+        p.x += p.vx * speed; p.y += p.vy * speed;
+        if (p.x < 0 || p.x > w) p.vx *= -1;
+        if (p.y < 0 || p.y > h) p.vy *= -1;
+        const dx = p.x - mouse.x, dy = p.y - mouse.y;
+        const d2 = dx * dx + dy * dy;
+        if (d2 < MOUSE * MOUSE && d2 > 1) {
+          const d = Math.sqrt(d2), f = (1 - d / MOUSE) * 0.5;
+          p.x += (dx / d) * f; p.y += (dy / d) * f;
         }
+        p.glow *= 0.94;
       }
+
+      // links
       ctx.lineWidth = 1;
       for (let i = 0; i < nodes.length; i++) {
         const a = nodes[i];
@@ -338,7 +369,7 @@
           const dx = a.x - b.x, dy = a.y - b.y;
           const d2 = dx * dx + dy * dy;
           if (d2 < LINK * LINK) {
-            const alpha = (1 - Math.sqrt(d2) / LINK) * 0.28;
+            const alpha = (1 - Math.sqrt(d2) / LINK) * 0.26;
             ctx.strokeStyle = `rgba(${c}, ${alpha})`;
             ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
           }
@@ -346,37 +377,94 @@
         const mx = a.x - mouse.x, my = a.y - mouse.y;
         const md = Math.sqrt(mx * mx + my * my);
         if (md < MOUSE) {
-          ctx.strokeStyle = `rgba(${c}, ${(1 - md / MOUSE) * 0.55})`;
+          ctx.strokeStyle = `rgba(${c}, ${(1 - md / MOUSE) * 0.6})`;
           ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(mouse.x, mouse.y); ctx.stroke();
         }
       }
+
+      // signal pulses travelling along links
+      if (now - lastSpawn > 380 && pulses.length < MAX_PULSES && nodes.length) {
+        lastSpawn = now;
+        spawnPulse(nodes[(Math.random() * nodes.length) | 0]);
+      }
+      const next = [];
+      for (const s of pulses) {
+        s.t += s.v * speed;
+        const dx = s.b.x - s.a.x, dy = s.b.y - s.a.y;
+        if (dx * dx + dy * dy > (LINK * 1.25) ** 2) continue; // link broke
+        if (s.t >= 1) {
+          s.b.glow = 1;
+          if (s.hops < 4 && Math.random() < 0.7 && pulses.length + next.length < MAX_PULSES) {
+            const opts = neighbors(s.b).filter(n => n !== s.a);
+            if (opts.length) {
+              next.push({ a: s.b, b: opts[(Math.random() * opts.length) | 0], t: 0, v: s.v, hops: s.hops + 1 });
+            }
+          }
+          continue;
+        }
+        const x = s.a.x + dx * s.t, y = s.a.y + dy * s.t;
+        // short bright trail behind the pulse
+        const tx = s.a.x + dx * Math.max(0, s.t - 0.22), ty = s.a.y + dy * Math.max(0, s.t - 0.22);
+        const grad = ctx.createLinearGradient(tx, ty, x, y);
+        grad.addColorStop(0, `rgba(${c}, 0)`);
+        grad.addColorStop(1, `rgba(${c}, 0.85)`);
+        ctx.strokeStyle = grad; ctx.lineWidth = 1.6;
+        ctx.beginPath(); ctx.moveTo(tx, ty); ctx.lineTo(x, y); ctx.stroke();
+        ctx.fillStyle = `rgba(${c}, 0.95)`;
+        ctx.beginPath(); ctx.arc(x, y, 1.9, 0, Math.PI * 2); ctx.fill();
+        next.push(s);
+      }
+      pulses = next;
+      ctx.lineWidth = 1;
+
+      // nodes: twinkle, light up when a pulse arrives, grow near cursor
       for (const p of nodes) {
-        ctx.fillStyle = `rgba(${c}, 0.75)`;
-        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
+        const tw = 0.5 + 0.35 * Math.sin(time * p.tw + p.ph);
+        const md = Math.hypot(p.x - mouse.x, p.y - mouse.y);
+        const near = md < MOUSE ? 1 - md / MOUSE : 0;
+        const r = p.r + p.glow * 1.8 + near * 1.2;
+        if (p.glow > 0.05) {
+          ctx.fillStyle = `rgba(${c}, ${p.glow * 0.22})`;
+          ctx.beginPath(); ctx.arc(p.x, p.y, r * 4, 0, Math.PI * 2); ctx.fill();
+        }
+        ctx.fillStyle = `rgba(${c}, ${Math.min(1, tw + p.glow * 0.5 + near * 0.4)})`;
+        ctx.beginPath(); ctx.arc(p.x, p.y, r, 0, Math.PI * 2); ctx.fill();
       }
     };
 
-    const loop = () => { draw(); raf = requestAnimationFrame(loop); };
-    const start = () => { if (!running && !reduceMotion) { running = true; loop(); } };
+    const loop = now => { draw(now); raf = requestAnimationFrame(loop); };
+    const start = () => { if (!running) { running = true; raf = requestAnimationFrame(loop); } };
     const stop = () => { running = false; cancelAnimationFrame(raf); };
 
     build();
-    draw();
-    new IntersectionObserver(([e]) => (e.isIntersecting && !document.hidden ? start() : stop())).observe(hero);
-    document.addEventListener('visibilitychange', () => (document.hidden ? stop() : start()));
-    themeBtn?.addEventListener('click', () => { if (!running) draw(); });
+    draw(performance.now());
+    let heroVisible = true;
+    new IntersectionObserver(([e]) => {
+      heroVisible = e.isIntersecting;
+      heroVisible && !document.hidden ? start() : stop();
+    }).observe(hero);
+    document.addEventListener('visibilitychange', () => (document.hidden || !heroVisible ? stop() : start()));
+    themeBtn?.addEventListener('click', () => { if (!running) draw(performance.now()); });
 
     let resizeT;
     addEventListener('resize', () => {
       clearTimeout(resizeT);
-      resizeT = setTimeout(() => { build(); if (!running) draw(); }, 150);
+      resizeT = setTimeout(() => { build(); if (!running) draw(performance.now()); }, 150);
     }, { passive: true });
 
+    // cursor: pulls the network and lights up the grid under it
     hero.addEventListener('pointermove', e => {
       const r = canvas.getBoundingClientRect();
       mouse.x = e.clientX - r.left;
       mouse.y = e.clientY - r.top;
+      const hr = hero.getBoundingClientRect();
+      hero.style.setProperty('--gx', `${e.clientX - hr.left}px`);
+      hero.style.setProperty('--gy', `${e.clientY - hr.top}px`);
+      hero.classList.add('is-pointer');
     });
-    hero.addEventListener('pointerleave', () => { mouse.x = mouse.y = -9999; });
+    hero.addEventListener('pointerleave', () => {
+      mouse.x = mouse.y = -9999;
+      hero.classList.remove('is-pointer');
+    });
   }
 })();
