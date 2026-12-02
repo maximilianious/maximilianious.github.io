@@ -1,389 +1,571 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Maximilian Lee</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Maximilian Lee · Engineering at Purdue</title>
+  <meta name="description" content="Maximilian Lee is a Purdue engineering student working across industrial engineering, software and finance: Chief of Staff at a stealth maritime national security startup, full-stack engineer at Devent, and financial officer for EPICS Team CAR." />
+  <meta name="theme-color" content="#0a0a0b" />
+  <link rel="canonical" href="https://maximilianious.github.io/" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://maximilianious.github.io/" />
+  <meta property="og:title" content="Maximilian Lee · Engineering at Purdue" />
+  <meta property="og:description" content="Purdue engineering student working across industrial engineering, software and finance." />
+  <meta name="twitter:card" content="summary" />
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+
+  <script>
+    (function () {
+      var d = document.documentElement, t = null;
+      try { t = localStorage.getItem('theme'); } catch (e) {}
+      if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      d.dataset.theme = t;
+      d.classList.add('js');
+    })();
+  </script>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="progress" aria-hidden="true"><span></span></div>
 
-  <nav class="nav">
-    <span class="nav-logo">ML</span>
-    <ul class="nav-links">
-      <li><a href="#about">About</a></li>
-      <li><a href="#research">Research</a></li>
-      <li><a href="#experience">Experience</a></li>
-      <li><a href="#coursework">Coursework</a></li>
-      <li><a href="#beyond">Interests</a></li>
-      <li><a href="#contact" class="nav-cta">Contact</a></li>
-    </ul>
-    <button class="nav-hamburger" aria-label="Open menu">&#9776;</button>
-  </nav>
+  <!-- ─── NAV ─────────────────────────────────────────────── -->
+  <header class="nav" id="nav">
+    <a href="#top" class="nav-logo" aria-label="Maximilian Lee, back to top">
+      <span class="logo-mark">ML</span>
+    </a>
 
-  <section class="hero" id="about">
-    <div class="hero-content">
-      <p class="hero-eyebrow">Purdue University · Industrial Engineering · Class of 2030</p>
-      <h1 class="hero-name">Maximilian<br/><em>Lee</em></h1>
-      <p class="hero-sub">
-        Engineering student and researcher with experience across AI, machine learning, robotics,
-        electrical systems, and aerospace — driven by a desire to understand how things work and make them work better.
-      </p>
-      <div class="hero-stats">
-        <div class="stat">
-          <span class="stat-num">4</span>
-          <span class="stat-label">IEEE Research Papers</span>
-        </div>
-        <div class="stat-divider"></div>
-        <div class="stat">
-          <span class="stat-num">4</span>
-          <span class="stat-label">Research Programs</span>
-        </div>
-        <div class="stat-divider"></div>
-        <div class="stat">
-          <span class="stat-num">10+</span>
-          <span class="stat-label">Students Taught Weekly</span>
-        </div>
-        <div class="stat-divider"></div>
-        <div class="stat">
-          <span class="stat-num">5</span>
-          <span class="stat-label">Programming Languages</span>
-        </div>
-      </div>
-      <div class="hero-actions">
-        <a href="#research" class="btn btn-primary">See My Research</a>
-        <a href="mailto:maxseanlee@gmail.com" class="btn btn-ghost">Get In Touch</a>
-      </div>
+    <nav class="nav-menu" aria-label="Primary">
+      <ul class="nav-links" id="nav-links">
+        <li class="nav-indicator" aria-hidden="true"></li>
+        <li><a href="#startup">Startup</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#research">Research</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+
+    <div class="nav-actions">
+      <button class="icon-btn theme-toggle" type="button" aria-label="Switch theme">
+        <svg class="i-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="i-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+      </button>
+      <a class="btn btn-primary btn-sm nav-cta" href="#contact">Get in touch</a>
+      <button class="icon-btn nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">
+        <span></span><span></span>
+      </button>
     </div>
-  </section>
+  </header>
 
-  <!-- CREDENTIAL BAR -->
-  <div class="cred-bar" aria-label="Credentials">
-    <div class="cred-track">
-      <div class="cred-inner">
-        <span>National Merit Finalist</span>
-        <span class="cred-sep">·</span>
-        <span>AP Scholar with Distinction</span>
-        <span class="cred-sep">·</span>
-        <span>ITE Python Certified</span>
-        <span class="cred-sep">·</span>
-        <span>AIME Qualifier</span>
-        <span class="cred-sep">·</span>
-        <span>National Honor Society</span>
-        <span class="cred-sep">·</span>
-        <span>ACSL Finalist</span>
-        <span class="cred-sep">·</span>
-        <span>Math Honor Society</span>
-        <span class="cred-sep">·</span>
-        <span>National Merit Finalist</span>
-        <span class="cred-sep">·</span>
-        <span>AP Scholar with Distinction</span>
-        <span class="cred-sep">·</span>
-        <span>ITE Python Certified</span>
-        <span class="cred-sep">·</span>
-        <span>AIME Qualifier</span>
-        <span class="cred-sep">·</span>
-        <span>National Honor Society</span>
-        <span class="cred-sep">·</span>
-        <span>ACSL Finalist</span>
-        <span class="cred-sep">·</span>
-        <span>Math Honor Society</span>
-        <span class="cred-sep">·</span>
+  <main id="main">
+
+    <!-- ─── HERO ─────────────────────────────────────────── -->
+    <section class="hero" id="top">
+      <canvas class="hero-canvas" aria-hidden="true"></canvas>
+      <div class="hero-grid" aria-hidden="true"></div>
+      <div class="hero-glow" aria-hidden="true"></div>
+
+      <div class="container hero-inner">
+        <a href="#startup" class="status-chip hero-fade" style="--d:0ms">
+          <span class="pulse" aria-hidden="true"></span>
+          <span>Now: Chief of Staff · maritime national security</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+
+        <h1 class="hero-name" data-split>Maximilian Lee</h1>
+
+        <p class="hero-role hero-fade" style="--d:650ms">
+          Chief of Staff at a stealth startup building
+          <span class="rotator" data-words="maritime domain awareness|national security intelligence|investigative infrastructure" aria-hidden="true"><span>maritime domain awareness</span></span><span class="sr-only">maritime domain awareness, national security intelligence and investigative infrastructure</span>
+        </p>
+
+        <p class="hero-sub hero-fade" style="--d:780ms">
+          I'm also a first-year engineer at Purdue with junior standing, focused on industrial and financial
+          engineering, a full-stack engineer at Devent, and financial officer for Purdue's EPICS Team CAR.
+        </p>
+
+        <div class="hero-actions hero-fade" style="--d:900ms">
+          <a href="#startup" class="btn btn-primary">
+            See what I'm building
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a href="mailto:maxseanlee@gmail.com" class="btn btn-ghost">Email me</a>
+          <a href="https://www.linkedin.com/in/maxseanlee" class="icon-btn icon-btn--outline" target="_blank" rel="noopener" aria-label="LinkedIn profile (opens in a new tab)">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4v11H3v-11Zm6.5 0h3.8v1.6h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.6 4.77 6v5.45h-4v-4.83c0-1.15-.02-2.63-1.6-2.63-1.6 0-1.85 1.25-1.85 2.55v4.91h-3.95v-11Z"/></svg>
+          </a>
+        </div>
+
+        <dl class="stats hero-fade" style="--d:1020ms">
+          <div class="stat">
+            <dt>Unique visits contributed to at Devent</dt>
+            <dd><span data-count="150" data-suffix="M+">150M+</span></dd>
+          </div>
+          <div class="stat">
+            <dt>Standing at Purdue by credit hours</dt>
+            <dd>Junior</dd>
+          </div>
+          <div class="stat">
+            <dt>University research programs</dt>
+            <dd><span data-count="4">4</span></dd>
+          </div>
+          <div class="stat">
+            <dt>Awards &amp; certifications</dt>
+            <dd><span data-count="6">6</span></dd>
+          </div>
+        </dl>
       </div>
-    </div>
-  </div>
 
-  <!-- EDUCATION -->
-  <section class="edu-bar">
-    <div class="edu-bar-inner">
-      <div class="edu-item">
-        <span class="edu-school">McLean High School</span>
-        <span class="edu-detail">Advanced Studies Diploma · GPA 4.30 Weighted · June 2026</span>
-      </div>
-      <div class="edu-arrow"></div>
-      <div class="edu-item">
-        <span class="edu-school">Purdue University</span>
-        <span class="edu-detail">B.S. Industrial Engineering · Expected 2030</span>
-      </div>
-    </div>
-  </section>
+      <a href="#startup" class="scroll-cue" aria-label="Scroll to current focus">
+        <span class="scroll-cue-line"></span>
+      </a>
+    </section>
 
-  <!-- RESEARCH -->
-  <section class="section" id="research">
-    <div class="container">
-      <div class="section-header reveal">
-        <p class="section-eyebrow">Research &amp; Projects</p>
-        <h2 class="section-title">Building things that <em>matter</em></h2>
-      </div>
-      <div class="research-grid">
+    <!-- ─── CURRENT FOCUS: STARTUP ───────────────────────── -->
+    <section class="section feature" id="startup">
+      <div class="container feature-grid">
+        <div class="feature-copy">
+          <p class="eyebrow reveal"><span>01</span> Current focus</p>
+          <h2 class="section-title reveal">Chief of Staff, <em>stealth startup</em></h2>
+          <p class="lead reveal">
+            We're building investigative intelligence infrastructure for maritime national security and
+            maritime domain awareness: knowing what's moving on the water, and what it means.
+          </p>
 
-        <div class="research-card research-card--featured reveal">
-          <div class="rc-tag">Aerospace · Chemical · Industrial</div>
-          <h3 class="rc-title">High-Altitude Rocket &amp; Air Quality System</h3>
-          <p class="rc-body">Developed a rocket to reach a target altitude, collect mid-flight air quality samples, and return safely to ground for environmental analysis. Led a 5-person team through design, build, and testing phases. IEEE paper authored.</p>
-          <div class="rc-org">USC Discover Engineering · Summer 2025</div>
+          <ul class="feature-points" data-stagger>
+            <li>
+              <span class="fp-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M11 8v6M8 11h6"/></svg></span>
+              <div>
+                <h3>Investigative intelligence infrastructure</h3>
+                <p>Systems that support investigations and situational awareness across the maritime domain.</p>
+              </div>
+            </li>
+            <li>
+              <span class="fp-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 7v5c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V7l-8-4Z"/><path d="m9 12 2 2 4-4"/></svg></span>
+              <div>
+                <h3>Forward-deployed strategist</h3>
+                <p>Working directly with partners and leading partner operations.</p>
+              </div>
+            </li>
+          </ul>
+
+          <dl class="feature-facts reveal">
+            <div><dt>Role</dt><dd>Chief of Staff</dd></div>
+            <div><dt>Since</dt><dd>Fall 2026</dd></div>
+            <div><dt>Sector</dt><dd>Maritime national security</dd></div>
+            <div><dt>Stage</dt><dd>Stealth</dd></div>
+          </dl>
         </div>
 
-        <div class="research-card reveal">
-          <div class="rc-tag">Computer · Mechanical · AI</div>
-          <h3 class="rc-title">AI Robotics — Facial Recognition &amp; Maze Navigation</h3>
-          <p class="rc-body">Conceived, programmed, and tested multiple robots performing facial recognition and autonomous maze navigation using AI. IEEE paper authored.</p>
-          <div class="rc-org">USC Discover Engineering · Summer 2025</div>
-        </div>
-
-        <div class="research-card reveal">
-          <div class="rc-tag">Biomedical · Electrical</div>
-          <h3 class="rc-title">Patient Monitoring Circuit with Diagnosis Logic</h3>
-          <p class="rc-body">Built a patient monitoring system with embedded diagnosis logic implemented directly into circuit hardware, bridging electrical engineering and healthcare applications.</p>
-          <div class="rc-org">USC Discover Engineering · Summer 2025</div>
-        </div>
-
-        <div class="research-card reveal">
-          <div class="rc-tag">Machine Learning · Finance</div>
-          <h3 class="rc-title">ML Stock Prediction: LSTM vs SVM vs Linear Regression</h3>
-          <p class="rc-body">Under mentorship of a King's College London PhD scholar, compared three models for stock prediction. Evaluated using MSE, RMSE, and R² across real market data over 8 weeks.</p>
-          <div class="rc-org">KCL Mentorship Program · Summer / Fall 2024</div>
-        </div>
-
-        <div class="research-card reveal">
-          <div class="rc-tag">Machine Learning · Computer Vision</div>
-          <h3 class="rc-title">Image Classification &amp; Neural Network Validation</h3>
-          <p class="rc-body">Applied ML principles through interactive labs at NYU Tandon, producing real-world image classification models with rigorous validation and neural network architecture fundamentals.</p>
-          <div class="rc-org">NYU Tandon School of Engineering · Summer 2024</div>
-        </div>
-
-        <div class="research-card reveal">
-          <div class="rc-tag">Civil · Environmental</div>
-          <h3 class="rc-title">Sustainable Windmill Energy Collection System</h3>
-          <p class="rc-body">Designed and built a functional windmill to explore sustainable energy collection principles. Investigated systems-level tradeoffs in renewable infrastructure. IEEE paper authored.</p>
-          <div class="rc-org">USC Discover Engineering · Summer 2025</div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- SKILLS -->
-  <div class="skills-tape" aria-label="Technical skills">
-    <div class="skills-inner">
-      <span>Python</span><span class="dot">·</span>
-      <span>Java</span><span class="dot">·</span>
-      <span>JavaScript</span><span class="dot">·</span>
-      <span>C++</span><span class="dot">·</span>
-      <span>HTML / CSS</span><span class="dot">·</span>
-      <span>Machine Learning</span><span class="dot">·</span>
-      <span>Neural Networks</span><span class="dot">·</span>
-      <span>Arduino</span><span class="dot">·</span>
-      <span>Autodesk Inventor</span><span class="dot">·</span>
-      <span>Unity</span><span class="dot">·</span>
-      <span>Tinkercad</span><span class="dot">·</span>
-      <span>EveryCircuit</span><span class="dot">·</span>
-      <span>DaVinci Resolve</span><span class="dot">·</span>
-      <span>Python</span><span class="dot">·</span>
-      <span>Java</span><span class="dot">·</span>
-      <span>JavaScript</span><span class="dot">·</span>
-      <span>C++</span><span class="dot">·</span>
-      <span>HTML / CSS</span><span class="dot">·</span>
-      <span>Machine Learning</span><span class="dot">·</span>
-      <span>Neural Networks</span><span class="dot">·</span>
-      <span>Arduino</span><span class="dot">·</span>
-      <span>Autodesk Inventor</span><span class="dot">·</span>
-    </div>
-  </div>
-
-  <!-- EXPERIENCE -->
-  <section class="section section--light" id="experience">
-    <div class="container">
-      <div class="section-header reveal">
-        <p class="section-eyebrow">Work &amp; Volunteering</p>
-        <h2 class="section-title">Teaching, building, <em>giving back</em></h2>
-      </div>
-      <div class="exp-list">
-
-        <div class="exp-item reveal">
-          <div class="exp-left">
-            <span class="exp-date">Gr. 11–Present</span>
-            <span class="exp-type exp-type--paid">Paid</span>
+        <div class="radar-panel card reveal" aria-hidden="true">
+          <div class="radar-head">
+            <span class="radar-title"><span class="pulse"></span>Maritime domain awareness</span>
+            <span class="radar-meta">Illustration</span>
           </div>
-          <div class="exp-right">
-            <h3 class="exp-title">Coding Instructor — theCoderSchool</h3>
-            <p class="exp-body">Teach 10+ elementary and middle school students coding fundamentals weekly through individual and group formats. Design hour-long lesson plans covering Scratch, Python, and JavaScript. Lead groups of 15–20 students as a summer program instructor. Recruited 5+ employees to support business growth.</p>
-            <div class="exp-meta">8 hrs/week · 30 hrs/week (summer) · 48 weeks</div>
+          <div class="radar">
+            <div class="radar-rings"></div>
+            <div class="radar-sweep"></div>
+            <span class="blip" style="--a:-62; --r:72"></span>
+            <span class="blip" style="--a:-20; --r:40"></span>
+            <span class="blip" style="--a:18;  --r:84"></span>
+            <span class="blip" style="--a:64;  --r:56"></span>
+            <span class="blip" style="--a:118; --r:78"></span>
+            <span class="blip blip--flag" style="--a:152; --r:46"></span>
+            <span class="blip" style="--a:205; --r:66"></span>
+            <span class="blip" style="--a:238; --r:30"></span>
+            <span class="blip" style="--a:262; --r:88"></span>
+            <span class="radar-center"></span>
           </div>
-        </div>
-
-        <div class="exp-item reveal">
-          <div class="exp-left">
-            <span class="exp-date">Gr. 11–12</span>
-            <span class="exp-type exp-type--vol">Volunteer</span>
-          </div>
-          <div class="exp-right">
-            <h3 class="exp-title">Math Tutor &amp; Community Volunteer — Lend A Hand</h3>
-            <p class="exp-body">Tutored disadvantaged students in school and competition math from Algebra 1 through Pre-Calculus. Distributed food and necessities at a local food bank while providing mentorship and community support.</p>
-            <div class="exp-meta">5 hrs/week · 25 weeks</div>
-          </div>
-        </div>
-
-        <div class="exp-item reveal">
-          <div class="exp-left">
-            <span class="exp-date">Summer 2024</span>
-            <span class="exp-type exp-type--vol">Volunteer</span>
-          </div>
-          <div class="exp-right">
-            <h3 class="exp-title">AI Curriculum Author — BranchOut! Innovator Program</h3>
-            <p class="exp-body">Authored accessible lessons teaching neural network concepts and helped build a program-hosted educational website. Published curriculum at <a href="https://neurallab.vercel.app/" target="_blank" rel="noopener">neurallab.vercel.app</a>, making AI exploration available to learners with no prior background.</p>
-            <div class="exp-meta">20 hrs/week · 4 weeks</div>
-          </div>
-        </div>
-
-        <div class="exp-item reveal">
-          <div class="exp-left">
-            <span class="exp-date">Summer 2023</span>
-            <span class="exp-type exp-type--research">Research</span>
-          </div>
-          <div class="exp-right">
-            <h3 class="exp-title">Electrical Engineering — Johns Hopkins CTY</h3>
-            <p class="exp-body">Studied electromagnetism's real-world applications, solar cell physics, and solid-state electronics. First residential academic program — developed both engineering foundations and personal independence.</p>
-            <div class="exp-meta">Johns Hopkins Center for Talented Youth</div>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- COURSEWORK -->
-  <section class="section" id="coursework">
-    <div class="container">
-      <div class="section-header reveal">
-        <p class="section-eyebrow">Academic Record</p>
-        <h2 class="section-title">Coursework &amp; <em>credentials</em></h2>
-      </div>
-      <div class="coursework-layout">
-
-        <div class="cw-block reveal">
-          <h3 class="cw-heading">AP Coursework</h3>
-          <div class="cw-table">
-            <div class="cw-row"><span class="cw-course">Physics 1</span><span class="cw-score cw-score--5">5</span></div>
-            <div class="cw-row"><span class="cw-course">Calculus BC</span><span class="cw-score cw-score--5">5</span></div>
-            <div class="cw-row"><span class="cw-course">Computer Science A</span><span class="cw-score cw-score--5">5</span></div>
-            <div class="cw-row"><span class="cw-course">English Language &amp; Composition</span><span class="cw-score cw-score--4">4</span></div>
-            <div class="cw-row"><span class="cw-course">Chemistry</span><span class="cw-score cw-score--4">4</span></div>
-            <div class="cw-row"><span class="cw-course">Computer Science Principles</span><span class="cw-score cw-score--4">4</span></div>
-            <div class="cw-row"><span class="cw-course">Microeconomics</span><span class="cw-score cw-score--4">4</span></div>
-            <div class="cw-row"><span class="cw-course">Macroeconomics</span><span class="cw-score cw-score--3">3</span></div>
-            <div class="cw-row cw-row--current"><span class="cw-course">Physics C</span><span class="cw-score cw-score--cur">In Progress</span></div>
-            <div class="cw-row cw-row--current"><span class="cw-course">Government</span><span class="cw-score cw-score--cur">In Progress</span></div>
-          </div>
-        </div>
-
-        <div class="cw-block reveal">
-          <h3 class="cw-heading">Dual Enrollment &amp; Advanced</h3>
-          <div class="cw-table">
-            <div class="cw-row"><span class="cw-course">Multivariable Calculus</span><span class="cw-score cw-score--5">A</span></div>
-            <div class="cw-row"><span class="cw-course">Linear Algebra</span><span class="cw-score cw-score--5">A</span></div>
-            <div class="cw-row"><span class="cw-course">Differential Equations</span><span class="cw-score cw-score--5">A</span></div>
-            <div class="cw-row"><span class="cw-course">Discrete Structures &amp; Computer Org.</span><span class="cw-score cw-score--4">A−</span></div>
-            <div class="cw-row"><span class="cw-course">Advanced Programming</span><span class="cw-score cw-score--5">A</span></div>
-            <div class="cw-row"><span class="cw-course">Discrete Math</span><span class="cw-score cw-score--5">A</span></div>
-            <div class="cw-row"><span class="cw-course">AI Programming Advanced</span><span class="cw-score cw-score--5">A</span></div>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- AWARDS -->
-  <section class="awards-band">
-    <div class="container">
-      <p class="section-eyebrow" style="text-align:center;margin-bottom:2rem;">Recognition</p>
-      <div class="awards-grid">
-        <div class="award-item reveal"><span class="award-name">National Merit Finalist</span></div>
-        <div class="award-item reveal"><span class="award-name">AP Scholar with Distinction</span></div>
-        <div class="award-item reveal"><span class="award-name">ITE Python Certification<span class="award-sub">Certiport</span></span></div>
-        <div class="award-item reveal"><span class="award-name">National Honor Society</span></div>
-        <div class="award-item reveal"><span class="award-name">Math Honor Society</span></div>
-        <div class="award-item reveal"><span class="award-name">AIME Qualifier<span class="award-sub">McLean Highlander Math League</span></span></div>
-        <div class="award-item reveal"><span class="award-name">ACSL Finalist<span class="award-sub">Intermediate Division</span></span></div>
-        <div class="award-item reveal"><span class="award-name">College Board National Recognition<span class="award-sub">School Recognition Award</span></span></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- INTERESTS -->
-  <section class="section section--light" id="beyond">
-    <div class="container">
-      <div class="section-header reveal">
-        <p class="section-eyebrow">Beyond the Lab</p>
-        <h2 class="section-title">Who I am <em>outside</em> the work</h2>
-      </div>
-      <div class="interests-row">
-        <div class="interest-item reveal">
-          <div class="interest-text">
-            <span class="interest-name">Cycling</span>
-            <span class="interest-desc">100 miles weekly. Self-taught mechanical upgrades for speed.</span>
-          </div>
-        </div>
-        <div class="interest-item reveal">
-          <div class="interest-text">
-            <span class="interest-name">Calisthenics</span>
-            <span class="interest-desc">1,500+ pushups &amp; 400+ pullups weekly. Discipline as a practice.</span>
-          </div>
-        </div>
-        <div class="interest-item reveal">
-          <div class="interest-text">
-            <span class="interest-name">Photography</span>
-            <span class="interest-desc">70K+ views in 90 days. Images organized by emotion, not date.</span>
-          </div>
-        </div>
-        <div class="interest-item reveal">
-          <div class="interest-text">
-            <span class="interest-name">Rowing</span>
-            <span class="interest-desc">JV/Varsity McLean Crew. 30K+ meters daily. Teamwork at its core.</span>
-          </div>
-        </div>
-        <div class="interest-item reveal">
-          <div class="interest-text">
-            <span class="interest-name">Journaling</span>
-            <span class="interest-desc">Nightly reflection. Re-read to track how thinking evolves.</span>
+          <div class="radar-foot">
+            <span><i class="lg lg--track"></i>Vessel</span>
+            <span><i class="lg lg--flag"></i>Flagged for review</span>
           </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- CONTACT -->
-  <section class="section contact-section" id="contact">
-    <div class="container contact-inner">
-      <h2 class="contact-title reveal">Let's <em>connect</em></h2>
-      <p class="contact-sub reveal">Open to research collaborations, engineering conversations, and interesting problems worth solving.</p>
-      <div class="contact-links">
-        <button class="contact-link reveal" data-copy="maxseanlee@gmail.com">
-          <span class="contact-link-label">Email</span>
-          <span class="contact-link-val">maxseanlee@gmail.com</span>
-          <span class="copy-btn">
-            <svg class="icon-copy" width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <rect x="4" y="4" width="8" height="8" rx="1.5" stroke="currentColor" stroke-width="1.4"/>
-              <path d="M2 10V2h8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-            <svg class="icon-check" width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M2.5 7L5.5 10L11.5 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </span>
-        </button>
+    <!-- ─── ABOUT ────────────────────────────────────────── -->
+    <section class="section" id="about">
+      <div class="container about-grid">
+        <div class="about-copy">
+          <p class="eyebrow reveal"><span>02</span> About</p>
+          <h2 class="section-title reveal">Making systems <em>work better.</em></h2>
+          <p class="lead reveal">
+            I'm a first-year engineer at Purdue with junior standing by credit hours, pursuing a B.S. in
+            Industrial or Mechanical Engineering. I want to work where engineering meets operations and
+            finance, finding the bottlenecks and making the whole system run better.
+          </p>
+          <p class="reveal">
+            Before Purdue I did research in machine learning, aerospace and electrical engineering through
+            USC, NYU Tandon, King's College London mentorship and Johns Hopkins CTY, and taught kids to code
+            at theCoderSchool.
+          </p>
+          <div class="interests reveal">
+            <span class="interests-label">Outside of work</span>
+            <ul>
+              <li>Cycling</li><li>Rowing</li><li>Calisthenics</li><li>Photography</li><li>Journaling</li>
+            </ul>
+          </div>
+        </div>
 
+        <aside class="card edu-card reveal" aria-label="Education">
+          <div class="edu-top">
+            <span class="edu-label">Education</span>
+            <span class="edu-date">Expected Spring 2030</span>
+          </div>
+          <h3 class="edu-school">Purdue University</h3>
+          <p class="edu-program">First-Year Engineering · West Lafayette, IN</p>
+          <dl class="edu-facts">
+            <div><dt>Degree</dt><dd>B.S. Industrial or Mechanical Engineering</dd></div>
+            <div><dt>Standing</dt><dd>Junior, by credit hours</dd></div>
+            <div><dt>Focus</dt><dd>Industrial &amp; financial engineering</dd></div>
+          </dl>
+          <div class="edu-sub">
+            <div class="edu-sub-head">
+              <span class="edu-sub-title">IISE · Professional Development</span>
+              <span class="edu-sub-date">Fall 2026 – Present</span>
+            </div>
+            <p>Mentoring from upperclassmen in industrial engineering, plus professional workshops and certifications through the Institute of Industrial and Systems Engineers.</p>
+          </div>
+        </aside>
       </div>
-    </div>
-  </section>
+    </section>
+
+    <!-- ─── EXPERIENCE ───────────────────────────────────── -->
+    <section class="section section--alt" id="experience">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow reveal"><span>03</span> Experience</p>
+            <h2 class="section-title reveal">Work, leadership <em>&amp; service</em></h2>
+          </div>
+          <div class="filters reveal" role="group" aria-label="Filter experience">
+            <button type="button" class="chip is-active" data-filter="all" aria-pressed="true">All <span class="chip-count"></span></button>
+            <button type="button" class="chip" data-filter="work" aria-pressed="false">Work <span class="chip-count"></span></button>
+            <button type="button" class="chip" data-filter="leadership" aria-pressed="false">Leadership <span class="chip-count"></span></button>
+            <button type="button" class="chip" data-filter="volunteer" aria-pressed="false">Volunteer <span class="chip-count"></span></button>
+          </div>
+        </div>
+
+        <ol class="timeline">
+          <li class="tl-item tl-item--featured reveal" data-type="work">
+            <div class="tl-when">
+              <span class="now-badge">Now</span>
+              <span>Fall 2026 – Present</span>
+            </div>
+            <span class="tl-dot" aria-hidden="true"></span>
+            <article class="card tl-card">
+              <header class="tl-head">
+                <h3>Chief of Staff</h3>
+                <span class="tl-org">Stealth Startup · Maritime Security</span>
+              </header>
+              <ul class="tl-points">
+                <li>Building investigative intelligence infrastructure for maritime national security and maritime domain awareness.</li>
+                <li>Forward-deployed strategist leading partner operations.</li>
+              </ul>
+              <ul class="tags"><li>Maritime domain awareness</li><li>National security</li><li>Strategy</li><li>Partner ops</li></ul>
+            </article>
+          </li>
+
+          <li class="tl-item reveal" data-type="work">
+            <div class="tl-when">
+              <span class="now-badge">Now</span>
+              <span>Fall 2026 – Present</span>
+            </div>
+            <span class="tl-dot" aria-hidden="true"></span>
+            <article class="card tl-card">
+              <header class="tl-head">
+                <h3>Full Stack Engineer</h3>
+                <span class="tl-org">Devent, Inc.</span>
+              </header>
+              <ul class="tl-points">
+                <li>Contributed to <strong>150M+ unique visits</strong>.</li>
+                <li>Work spans LiveOps, data analysis and marketing.</li>
+              </ul>
+              <ul class="tags"><li>Full stack</li><li>LiveOps</li><li>Data analysis</li></ul>
+            </article>
+          </li>
+
+          <li class="tl-item reveal" data-type="leadership">
+            <div class="tl-when">
+              <span class="now-badge">Now</span>
+              <span>Fall 2026 – Present</span>
+            </div>
+            <span class="tl-dot" aria-hidden="true"></span>
+            <article class="card tl-card">
+              <header class="tl-head">
+                <h3>Financial Officer &amp; Design Engineer</h3>
+                <span class="tl-org">Purdue EPICS · Team CAR</span>
+              </header>
+              <ul class="tl-points">
+                <li>Building mobility systems for children aged 1–5 with disabilities, with partner institutions.</li>
+                <li>Own the team budget, purchase and grant requests, and spend tracking.</li>
+                <li>Develop, produce and validate products for the mechanical team.</li>
+              </ul>
+              <ul class="tags"><li>Budgeting</li><li>Mechanical design</li><li>Service learning</li></ul>
+            </article>
+          </li>
+
+          <li class="tl-item reveal" data-type="work">
+            <div class="tl-when"><span>Spring 2025 – Summer 2026</span></div>
+            <span class="tl-dot" aria-hidden="true"></span>
+            <article class="card tl-card">
+              <header class="tl-head">
+                <h3>Lead Instructor &amp; Program Manager</h3>
+                <span class="tl-org">theCoderSchool</span>
+              </header>
+              <ul class="tl-points">
+                <li>Ran weeklong summer programs in Python, AI and Scratch for 10–20 students aged 5–12, including lesson plans and parent updates.</li>
+                <li>Taught 10+ students weekly in after-school individual and group sessions.</li>
+              </ul>
+              <ul class="tags"><li>Teaching</li><li>Python</li><li>Program management</li></ul>
+            </article>
+          </li>
+
+          <li class="tl-item reveal" data-type="volunteer">
+            <div class="tl-when"><span>Fall 2024 – Spring 2026</span></div>
+            <span class="tl-dot" aria-hidden="true"></span>
+            <article class="card tl-card">
+              <header class="tl-head">
+                <h3>Math Tutor</h3>
+                <span class="tl-org">Lend A Hand</span>
+              </header>
+              <ul class="tl-points">
+                <li>Tutored students from under-resourced backgrounds in school and competition math, Algebra 1 through Pre-Calculus.</li>
+                <li>Distributed food and necessities at a local food bank.</li>
+              </ul>
+            </article>
+          </li>
+
+          <li class="tl-item reveal" data-type="volunteer">
+            <div class="tl-when"><span>Summer 2024</span></div>
+            <span class="tl-dot" aria-hidden="true"></span>
+            <article class="card tl-card">
+              <header class="tl-head">
+                <h3>AI Curriculum Author</h3>
+                <span class="tl-org">BranchOut! Innovator Program</span>
+              </header>
+              <ul class="tl-points">
+                <li>Wrote lessons teaching neural network concepts to students with no prior background.</li>
+                <li>Helped build the program's site for accessible AI exploration.</li>
+              </ul>
+              <a class="tl-link" href="https://neurallab.vercel.app/" target="_blank" rel="noopener">
+                neurallab.vercel.app
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+              </a>
+            </article>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ─── RESEARCH ─────────────────────────────────────── -->
+    <section class="section" id="research">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow reveal"><span>04</span> Research</p>
+            <h2 class="section-title reveal">Research &amp; <em>projects</em></h2>
+          </div>
+          <p class="section-note reveal">Four university programs across machine learning, aerospace and electrical engineering.</p>
+        </div>
+
+        <div class="bento">
+          <article class="card bento-feature reveal">
+            <div class="card-top">
+              <span class="card-kicker">University of Southern California</span>
+              <span class="card-date">Summer 2025</span>
+            </div>
+            <h3 class="card-title">Discover Engineering</h3>
+            <p class="card-body">Designed and built weeklong research projects, each with a written paper, including work on rockets and UAVs.</p>
+            <ol class="projects">
+              <li>
+                <span class="proj-num">01</span>
+                <div>
+                  <h4>High-altitude rocket &amp; air-quality sampling</h4>
+                  <p>A rocket that reaches a target altitude, collects mid-flight air samples and lands safely. Led a 5-person team.</p>
+                </div>
+              </li>
+              <li>
+                <span class="proj-num">02</span>
+                <div>
+                  <h4>AI robotics</h4>
+                  <p>Robots that do facial recognition and navigate mazes on their own.</p>
+                </div>
+              </li>
+              <li>
+                <span class="proj-num">03</span>
+                <div>
+                  <h4>Patient-monitoring circuit</h4>
+                  <p>Diagnosis logic built directly into the circuit hardware.</p>
+                </div>
+              </li>
+              <li>
+                <span class="proj-num">04</span>
+                <div>
+                  <h4>Wind-energy collection system</h4>
+                  <p>A working windmill for studying trade-offs in renewable infrastructure.</p>
+                </div>
+              </li>
+            </ol>
+          </article>
+
+          <article class="card bento-item reveal">
+            <div class="card-top">
+              <span class="card-kicker">King's College London mentorship</span>
+              <span class="card-date">Summer – Fall 2024</span>
+            </div>
+            <h3 class="card-title">ML stock prediction</h3>
+            <p class="card-body">Mentored by Sijia Yin (PhD/MPhil, Banking &amp; Finance). Compared three models for predicting stock prices.</p>
+            <div class="model-compare" aria-label="Models compared">
+              <span>Linear Regression</span><span class="vs">vs</span><span>SVM</span><span class="vs">vs</span><span>LSTM</span>
+            </div>
+            <ul class="tags"><li>MSE</li><li>RMSE</li><li>R²</li></ul>
+          </article>
+
+          <article class="card bento-item reveal">
+            <div class="card-top">
+              <span class="card-kicker">NYU Tandon</span>
+              <span class="card-date">Summer 2024</span>
+            </div>
+            <h3 class="card-title">Machine learning</h3>
+            <p class="card-body">Interactive labs applied to real-world image classification with model validation, plus neural network fundamentals.</p>
+            <ul class="tags"><li>Computer vision</li><li>Neural networks</li></ul>
+          </article>
+
+          <article class="card bento-item reveal">
+            <div class="card-top">
+              <span class="card-kicker">Johns Hopkins CTY</span>
+              <span class="card-date">Summer 2023</span>
+            </div>
+            <h3 class="card-title">Electrical engineering</h3>
+            <p class="card-body">How electromagnetism powers everyday devices (I built a combination lock), plus the physics of solar cells and solid-state electronics.</p>
+            <ul class="tags"><li>Electromagnetism</li><li>Circuits</li></ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── SKILLS & RECOGNITION ─────────────────────────── -->
+    <section class="section section--alt" id="skills">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow reveal"><span>05</span> Skills &amp; recognition</p>
+            <h2 class="section-title reveal">Tools I use, <em>results I've earned</em></h2>
+          </div>
+        </div>
+      </div>
+
+      <div class="marquee reveal" aria-label="Skills">
+        <div class="marquee-track">
+          <ul class="marquee-group">
+            <li>Python</li><li>MATLAB</li><li>Java</li><li>JavaScript</li><li>C++</li><li>HTML</li>
+            <li>Excel</li><li>Arduino</li><li>Fusion 360</li><li>Autodesk Inventor</li><li>Google Colab</li>
+            <li>Replit</li><li>Differential Equations</li><li>Discrete Math</li><li>Mechanics</li><li>E&amp;M</li>
+            <li>Six Sigma</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="container">
+        <div class="skills-grid" data-stagger>
+          <div class="card skill-card">
+            <h3>Programming</h3>
+            <ul class="pills"><li>Python</li><li>MATLAB</li><li>Java</li><li>JavaScript</li><li>C++</li><li>HTML</li></ul>
+          </div>
+          <div class="card skill-card">
+            <h3>Engineering &amp; math</h3>
+            <ul class="pills"><li>Differential Equations</li><li>Discrete Math</li><li>Mechanics</li><li>Electricity &amp; Magnetism</li></ul>
+          </div>
+          <div class="card skill-card">
+            <h3>Tools</h3>
+            <ul class="pills"><li>Fusion 360</li><li>Autodesk Inventor</li><li>Arduino</li><li>Excel</li><li>Google Colab</li><li>Replit</li></ul>
+          </div>
+        </div>
+
+        <h3 class="sub-head reveal">Awards &amp; certifications</h3>
+        <ul class="awards" data-stagger>
+          <li class="award">
+            <span class="award-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg></span>
+            <div><span class="award-name">Six Sigma Green Belt</span><span class="award-sub">Process improvement certification</span></div>
+          </li>
+          <li class="award">
+            <span class="award-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="M8.5 14 7 22l5-3 5 3-1.5-8"/></svg></span>
+            <div><span class="award-name">National Merit Finalist</span><span class="award-sub">National Merit Scholarship Program</span></div>
+          </li>
+          <li class="award">
+            <span class="award-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m8 9-4 3 4 3M16 9l4 3-4 3M13.5 6l-3 12"/></svg></span>
+            <div><span class="award-name">ACSL Finalist</span><span class="award-sub">American Computer Science League, Intermediate</span></div>
+          </li>
+          <li class="award">
+            <span class="award-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5h14M5 12h14M5 19h14M9 5v14"/></svg></span>
+            <div><span class="award-name">AIME Qualifier</span><span class="award-sub">McLean Highlander Math League</span></div>
+          </li>
+          <li class="award">
+            <span class="award-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M7 9l3 2-3 2M13 13h4"/></svg></span>
+            <div><span class="award-name">IT Specialist: Python</span><span class="award-sub">Certiport industry certification</span></div>
+          </li>
+          <li class="award">
+            <span class="award-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg></span>
+            <div><span class="award-name">Workplace Readiness Skills</span><span class="award-sub">National certification</span></div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ─── CONTACT ──────────────────────────────────────── -->
+    <section class="section contact" id="contact">
+      <div class="contact-glow" aria-hidden="true"></div>
+      <div class="container contact-inner">
+        <p class="eyebrow reveal"><span>06</span> Contact</p>
+        <h2 class="contact-title reveal">Let's build something <em>better.</em></h2>
+        <p class="contact-sub reveal">Open to internships, research and conversations about systems, operations and engineering problems worth solving.</p>
+
+        <div class="contact-cards" data-stagger>
+          <button type="button" class="card contact-card" data-copy="maxseanlee@gmail.com">
+            <span class="contact-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>
+            <span class="contact-text">
+              <span class="contact-label">Email · click to copy</span>
+              <span class="contact-val">maxseanlee@gmail.com</span>
+            </span>
+            <span class="copy-state" aria-hidden="true">
+              <svg class="i-copy" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M4 16V5a2 2 0 0 1 2-2h11"/></svg>
+              <svg class="i-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>
+            </span>
+          </button>
+          <a class="card contact-card" href="https://www.linkedin.com/in/maxseanlee" target="_blank" rel="noopener">
+            <span class="contact-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4v11H3v-11Zm6.5 0h3.8v1.6h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.6 4.77 6v5.45h-4v-4.83c0-1.15-.02-2.63-1.6-2.63-1.6 0-1.85 1.25-1.85 2.55v4.91h-3.95v-11Z"/></svg></span>
+            <span class="contact-text">
+              <span class="contact-label">LinkedIn</span>
+              <span class="contact-val">in/maxseanlee</span>
+            </span>
+            <span class="copy-state" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
+            </span>
+          </a>
+        </div>
+        <p class="contact-loc reveal">West Lafayette, IN · Falls Church, VA</p>
+      </div>
+    </section>
+  </main>
 
   <footer class="footer">
-    <span>Maximilian Lee</span>
-    <span>Purdue University · Industrial Engineering · 2030</span>
+    <div class="container footer-inner">
+      <span>© <span id="year">2026</span> Maximilian Lee</span>
+      <a href="#top" class="to-top">Back to top
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+      </a>
+    </div>
   </footer>
+
+  <div class="toast" role="status" aria-live="polite"></div>
 
   <script src="script.js"></script>
 </body>
